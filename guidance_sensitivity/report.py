@@ -123,7 +123,21 @@ GROUPS = {
 }
 
 
-def revision_grid(rev: pd.DataFrame, my: pd.DataFrame, outdir: Path, ticker: str, metrics=None, name="raises_cuts", title=None):
+def release_label(filed: str, releases: pd.DataFrame | None) -> str:
+    """'Q2'26 results' for an earnings release, 'Sep'26 update' for a mid-quarter 8-K."""
+    mon = pd.Timestamp(filed).strftime("%b'%y")
+    if releases is not None and len(releases):
+        r = releases[releases.filed == filed]
+        if len(r) and pd.notna(r.iloc[0].get("quarter")) and r.iloc[0].get("quarter"):
+            q, fy = r.iloc[0]["quarter"], int(r.iloc[0]["fiscal_year"])
+            return f"{q}'{str(fy)[2:]}\nresults\n({mon})"
+        if len(r):
+            return f"Prelim\n({mon})"
+    return f"Mid-qtr\nupdate\n({mon})"
+
+
+def revision_grid(rev: pd.DataFrame, my: pd.DataFrame, outdir: Path, ticker: str, metrics=None, name="raises_cuts", title=None,
+                  releases: pd.DataFrame | None = None):
     """Red/green grid: one row per metric-year, one column per release that touched guidance."""
     if metrics is not None:
         rev = rev[rev.metric.isin(metrics)]
@@ -159,7 +173,7 @@ def revision_grid(rev: pd.DataFrame, my: pd.DataFrame, outdir: Path, ticker: str
     ax.set_yticklabels([f"{METRICS[m]['name']} FY{fy}" + (" (lower=better)" if METRICS[m]["better"] < 0 else "")
                         for m, fy in keys], fontsize=7)
     ax.set_xticks([j + .5 for j in range(ncol)])
-    ax.set_xticklabels([d[2:7].replace("-", "/") + "\n" + d[8:] for d in dates] + ["Actual"], fontsize=6)
+    ax.set_xticklabels([release_label(d, releases) for d in dates] + ["Actual"], fontsize=6)
     ax.xaxis.tick_top()
     for sp in ax.spines.values():
         sp.set_visible(False)
@@ -189,10 +203,10 @@ def write(ticker, name, outdir: Path, guides, rev, act, my, streaks, mgmt_tl, er
     mgmt_tl.to_csv(outdir / "management_timeline.csv", index=False)
     releases.to_csv(outdir / "earnings_releases.csv", index=False)
     chart_paths = charts(rev, my, outdir)
-    grid = revision_grid(rev, my, outdir, ticker)
+    grid = revision_grid(rev, my, outdir, ticker, releases=releases)
     group_grids = []
     for key, (gtitle, mets) in GROUPS.items():
-        gp = revision_grid(rev, my, outdir, ticker, mets, f"raises_cuts_{key}", gtitle)
+        gp = revision_grid(rev, my, outdir, ticker, mets, f"raises_cuts_{key}", gtitle, releases=releases)
         if gp:
             used = [METRICS[m]["name"] for m in mets if m in set(rev.metric)]
             group_grids.append((gtitle, gp, used))
@@ -243,10 +257,10 @@ def write(ticker, name, outdir: Path, guides, rev, act, my, streaks, mgmt_tl, er
               else " The company gave no EPS guidance, so this chart shows its earnings guidance instead."), "", f"![{gtitle}]({gp.name})", ""]
     L += ["### All metrics", "", f"![raises and cuts]({grid.name})", "",
           "Green means the change is better for the company (for MLR and SG&A ratio, that is a *lower* ratio).", "",
-          "| Release | Metric | FY | New guide | Change | vs prior midpoint |", "|---|---|---|---|---|---|"]
+          "| Release | Quarter | Metric | FY | New guide | Change | vs prior midpoint |", "|---|---|---|---|---|---|---|"]
     icon = {"raise": "🟢 raised", "cut": "🔴 lowered", "maintain": "⚪ held", "narrow": "⚪ narrowed", "initial": "🔵 first guide"}
     for r in rev.sort_values(["filed", "metric"]).itertuples():
-        L.append(f"| {r.filed} | {METRICS[r.metric]['name']} | {r.fiscal_year} | {fmt_rng(r.metric, r.low, r.high)} | "
+        L.append(f"| {r.filed} | {release_label(r.filed, releases).replace(chr(10), ' ')} | {METRICS[r.metric]['name']} | {r.fiscal_year} | {fmt_rng(r.metric, r.low, r.high)} | "
                  f"{icon.get(r.event, r.event)} | {fav(r.metric, r.mid_change_fav) if r.event != 'initial' else '–'} |")
     L.append("")
     if len(streaks):

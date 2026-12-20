@@ -17,8 +17,6 @@
 
 ## Initial guide vs final guide vs actual
 
-Favourable deltas: positive = better for the company (for MLR/SG&A, a lower ratio than guided).
-
 | Metric | FY | Initial guide (date) | Final guide | # raises / cuts | Actual | vs initial mid | vs initial range | Score |
 |---|---|---|---|---|---|---|---|---|
 | Adjusted EBITDA | 2021 | $-380M – $-350M (2021-05-13) | $-480M – $-450M | 0 / 1 | $-430M | -17.8% | below bottom | 40 |
@@ -79,23 +77,21 @@ Metrics guided: Total revenue.
 
 ![Revenue](chart_raises_cuts_revenue.png)
 
-### Margins and cost ratios
+### Margins (%)
 
 Metrics guided: Medical loss ratio, SG&A expense ratio.
 
-![Margins and cost ratios](chart_raises_cuts_margins.png)
+![Margins (%)](chart_raises_cuts_margins.png)
 
-### EPS and earnings
+### EPS and earnings ($M)
 
 Metrics guided: Operating income (GAAP), Adjusted EBITDA. The company gave no EPS guidance, so this chart shows its earnings guidance instead.
 
-![EPS and earnings](chart_raises_cuts_earnings.png)
+![EPS and earnings ($M)](chart_raises_cuts_earnings.png)
 
 ### All metrics
 
 ![raises and cuts](chart_raises_cuts.png)
-
-Green means the change is better for the company (for MLR and SG&A ratio, that is a *lower* ratio).
 
 | Release | Quarter | Metric | FY | New guide | Change | vs prior midpoint |
 |---|---|---|---|---|---|---|

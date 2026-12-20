@@ -83,7 +83,7 @@ def charts(rev: pd.DataFrame, my: pd.DataFrame, outdir: Path):
                 ax.hlines(a.actual.iloc[0], x.min(), pd.Timestamp(f"{fy+1}-03-01"), color=c, ls=":", lw=1.5)
                 ax.plot(pd.Timestamp(f"{fy+1}-03-01"), a.actual.iloc[0], marker="*", ms=12, color=c)
         ax.set_title(f"{METRICS[m]['name']}: full-year guidance ranges by date issued (★ = actual)"
-                     + ("   [lower is better]" if METRICS[m]["better"] < 0 else ""), fontsize=10)
+, fontsize=10)
         ax.legend(fontsize=7, ncol=min(len(years), 6), loc="best")
         ax.grid(alpha=.3)
         fig.tight_layout()
@@ -118,8 +118,8 @@ def short(metric, lo, hi):
 
 GROUPS = {
     "revenue": ("Revenue", ["revenue"]),
-    "margins": ("Margins and cost ratios", ["mlr", "sga_ratio"]),
-    "earnings": ("EPS and earnings", ["eps", "adj_eps", "net_income", "op_income", "adj_op_income", "adj_ebitda"]),
+    "margins": ("Margins (%)", ["mlr", "sga_ratio"]),
+    "earnings": ("EPS and earnings ($M)", ["eps", "adj_eps", "net_income", "op_income", "adj_op_income", "adj_ebitda"]),
 }
 
 
@@ -170,7 +170,7 @@ def revision_grid(rev: pd.DataFrame, my: pd.DataFrame, outdir: Path, ticker: str
             ax.text(len(dates) + .5, i + .5, short(m, a.actual.iloc[0], a.actual.iloc[0]), ha="center", va="center",
                     fontsize=6, color=c, fontweight="bold")
     ax.set_yticks([i + .5 for i in range(len(keys))])
-    ax.set_yticklabels([f"{METRICS[m]['name']} FY{fy}" + (" (lower=better)" if METRICS[m]["better"] < 0 else "")
+    ax.set_yticklabels([f"{METRICS[m]['name']} FY{fy}"
                         for m, fy in keys], fontsize=7)
     ax.set_xticks([j + .5 for j in range(ncol)])
     ax.set_xticklabels([release_label(d, releases) for d in dates] + ["Actual"], fontsize=6)
@@ -179,13 +179,13 @@ def revision_grid(rev: pd.DataFrame, my: pd.DataFrame, outdir: Path, ticker: str
         sp.set_visible(False)
     ax.tick_params(length=0)
     from matplotlib.patches import Patch
-    ax.legend(handles=[Patch(color=COLORS["raise"], label="Raised (better for the company)"),
-                       Patch(color=COLORS["cut"], label="Lowered (worse for the company)"),
-                       Patch(color=COLORS["maintain"], label="Held / reaffirmed / narrowed"),
+    ax.legend(handles=[Patch(color=COLORS["raise"], label="Raised"),
+                       Patch(color=COLORS["cut"], label="Lowered"),
+                       Patch(color=COLORS["maintain"], label="Held"),
                        Patch(color=COLORS["initial"], label="First guide"),
-                       Patch(fc="white", ec="#2e9d4f", label="Actual: green = beat final guide midpoint, red = missed")],
-              loc="upper center", bbox_to_anchor=(.5, -0.02), ncol=3, fontsize=7, frameon=False)
-    ax.set_title(f"{ticker}: {title or 'full-year guidance'} by release ($M unless B; ratios in %)", fontsize=10, pad=28)
+                       Patch(fc="white", ec="#2e9d4f", label="Actual vs final guide")],
+              loc="upper center", bbox_to_anchor=(.5, -0.02), ncol=5, fontsize=7, frameon=False)
+    ax.set_title(f"{ticker}: {title or 'Full-year guidance'}", fontsize=10, pad=28)
     fig.tight_layout()
     p = outdir / f"chart_{name}.png"
     fig.savefig(p, dpi=150, bbox_inches="tight")
@@ -230,7 +230,6 @@ def write(ticker, name, outdir: Path, guides, rev, act, my, streaks, mgmt_tl, er
             L.append(f"| {fy} | {sc} | {rd} | {int(sub.n_raises.sum())} | {int(sub.n_cuts.sum())} | {flags or '–'} |")
         L.append("")
         L += ["## Initial guide vs final guide vs actual", "",
-              "Favourable deltas: positive = better for the company (for MLR/SG&A, a lower ratio than guided).", "",
               "| Metric | FY | Initial guide (date) | Final guide | # raises / cuts | Actual | vs initial mid | vs initial range | Score |",
               "|---|---|---|---|---|---|---|---|---|"]
         for r in my.sort_values(["metric", "fiscal_year"]).itertuples():
@@ -253,10 +252,9 @@ def write(ticker, name, outdir: Path, guides, rev, act, my, streaks, mgmt_tl, er
             L.append("")
     L += ["## Raise / cut history (red = lowered, green = raised)", ""]
     for gtitle, gp, used in group_grids:
-        L += [f"### {gtitle}", "", f"Metrics guided: {', '.join(used)}." + ("" if "EPS" not in gtitle or any("EPS" in u for u in used)
+        L += [f"### {gtitle}", "", f"Metrics guided: {', '.join(used)}." + ("" if not gtitle.startswith("EPS") or any("EPS" in u for u in used)
               else " The company gave no EPS guidance, so this chart shows its earnings guidance instead."), "", f"![{gtitle}]({gp.name})", ""]
     L += ["### All metrics", "", f"![raises and cuts]({grid.name})", "",
-          "Green means the change is better for the company (for MLR and SG&A ratio, that is a *lower* ratio).", "",
           "| Release | Quarter | Metric | FY | New guide | Change | vs prior midpoint |", "|---|---|---|---|---|---|---|"]
     icon = {"raise": "🟢 raised", "cut": "🔴 lowered", "maintain": "⚪ held", "narrow": "⚪ narrowed", "initial": "🔵 first guide"}
     for r in rev.sort_values(["filed", "metric"]).itertuples():

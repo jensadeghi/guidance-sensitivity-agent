@@ -1,0 +1,241 @@
+metric,fiscal_year,period,value,source,method
+adj_ebitda,2021,FY,-429.826,https://www.sec.gov/Archives/edgar/data/1568651/000156865122000006/oscr-4q21xpressrelease.htm,release-table:Adjusted EBITDA (1) (in thousands)
+adj_ebitda,2021,Q1,-26.258,https://www.sec.gov/Archives/edgar/data/1568651/000156865121000005/oscr-1q21xpressrelease.htm,release-table:Adjusted EBITDA (1) (in thousands)
+adj_ebitda,2021,Q2,-50.391,https://www.sec.gov/Archives/edgar/data/1568651/000156865121000016/oscr-2q21xpressrelease.htm,release-table:Adjusted EBITDA (1) (in thousands)
+adj_ebitda,2021,Q3,-188.659,https://www.sec.gov/Archives/edgar/data/1568651/000162828021022811/oscr-3q21xpressrelease.htm,release-table:Adjusted EBITDA (1) (in thousands)
+adj_ebitda,2021,Q4,-164.017,https://www.sec.gov/Archives/edgar/data/1568651/000156865122000006/oscr-4q21xpressrelease.htm,release-table:Adjusted EBITDA (1) (in thousands)
+adj_ebitda,2022,FY,-462.255,https://www.sec.gov/Archives/edgar/data/1568651/000156865123000006/oscr-4q22xpressrelease.htm,release-table:Adjusted EBITDA (1) (in thousands)
+adj_ebitda,2022,Q1,-37.04,https://www.sec.gov/Archives/edgar/data/1568651/000156865122000019/oscr-1q22xpressrelease.htm,release-table:Adjusted EBITDA (1) (in thousands)
+adj_ebitda,2022,Q2,-75.805,https://www.sec.gov/Archives/edgar/data/1568651/000156865122000036/oscr-2q22xpressrelease.htm,release-table:Adjusted EBITDA (1) (in thousands)
+adj_ebitda,2022,Q3,-159.754,https://www.sec.gov/Archives/edgar/data/1568651/000156865122000054/oscr-3q22xpressrelease.htm,release-table:Adjusted EBITDA (1) (in thousands)
+adj_ebitda,2022,Q4,-189.656,https://www.sec.gov/Archives/edgar/data/1568651/000156865123000006/oscr-4q22xpressrelease.htm,release-table:Adjusted EBITDA (1) (in thousands)
+adj_ebitda,2023,FY,-45.238,https://www.sec.gov/Archives/edgar/data/1568651/000156865124000004/oscr-4q23xpressrelease.htm,release-table:Adjusted EBITDA (1)
+adj_ebitda,2023,Q1,51.068,https://www.sec.gov/Archives/edgar/data/1568651/000156865123000026/oscr-1q23xpressrelease.htm,release-table:Adjusted EBITDA (1) (in thousands)
+adj_ebitda,2023,Q2,35.572,https://www.sec.gov/Archives/edgar/data/1568651/000156865123000043/oscr-2q23xpressrelease.htm,release-table:Adjusted EBITDA (1) (in thousands)
+adj_ebitda,2023,Q3,-20.285,https://www.sec.gov/Archives/edgar/data/1568651/000156865123000054/oscr-3q23xpressrelease.htm,release-table:Adjusted EBITDA (1) (in thousands)
+adj_ebitda,2023,Q4,-111.593,https://www.sec.gov/Archives/edgar/data/1568651/000156865124000004/oscr-4q23xpressrelease.htm,release-table:Adjusted EBITDA (1)
+adj_ebitda,2024,FY,199.234,https://www.sec.gov/Archives/edgar/data/1568651/000156865125000005/oscarhealthfourthquarteran.htm,release-table:Adjusted EBITDA (1)
+adj_ebitda,2024,Q1,219.314,https://www.sec.gov/Archives/edgar/data/1568651/000156865124000013/oscr-1q24xpressrelease.htm,release-table:Adjusted EBITDA (1)
+adj_ebitda,2024,Q2,104.126,https://www.sec.gov/Archives/edgar/data/1568651/000156865124000021/oscr-2q24xpressrelease.htm,release-table:Adjusted EBITDA (1)
+adj_ebitda,2024,Q3,-11.563,https://www.sec.gov/Archives/edgar/data/1568651/000156865124000029/oscr-3q24xpressrelease.htm,release-table:Adjusted EBITDA (1)
+adj_ebitda,2024,Q4,-112.643,https://www.sec.gov/Archives/edgar/data/1568651/000156865125000005/oscarhealthfourthquarteran.htm,release-table:Adjusted EBITDA (1)
+adj_ebitda,2025,FY,-279.811,https://www.sec.gov/Archives/edgar/data/1568651/000156865126000008/oscarhealthfourthquarteran.htm,release-table:Adjusted EBITDA (1)
+adj_ebitda,2025,Q1,328.82800000000003,https://www.sec.gov/Archives/edgar/data/1568651/000156865125000012/oscarhealthfirstquarter202.htm,release-table:Adjusted EBITDA (1)
+adj_ebitda,2025,Q2,-199.404,https://www.sec.gov/Archives/edgar/data/1568651/000156865125000021/oscarhealthsecondquarter20.htm,release-table:Adjusted EBITDA (1)
+adj_ebitda,2025,Q3,-101.453,https://www.sec.gov/Archives/edgar/data/1568651/000156865125000035/oscarhealththirdquarter202.htm,release-table:Adjusted EBITDA (1)
+adj_ebitda,2025,Q4,-307.782,https://www.sec.gov/Archives/edgar/data/1568651/000156865126000008/oscarhealthfourthquarteran.htm,release-table:Adjusted EBITDA (1)
+adj_ebitda,2026,Q1,727.072,https://www.sec.gov/Archives/edgar/data/1568651/000156865126000036/oscarhealthfirstquarter202.htm,release-table:Adjusted EBITDA (1)
+adj_ebitda,2026,Q2,415.349,https://www.sec.gov/Archives/edgar/data/1568651/000156865126000066/oscarhealthsecondquarter20.htm,release-table:Adjusted EBITDA (1)
+adj_ebitda,2026,Q3,206.852,https://www.sec.gov/Archives/edgar/data/1568651/000156865126000082/oscarhealththirdquarter202.htm,release-table:Adjusted EBITDA (1)
+eps,2019,FY,-9.06,xbrl:EarningsPerShareDiluted,xbrl
+eps,2020,FY,-14.16,xbrl:EarningsPerShareDiluted,xbrl
+eps,2020,Q1,-3.36,xbrl:EarningsPerShareDiluted,xbrl
+eps,2020,Q2,-1.42,xbrl:EarningsPerShareDiluted,xbrl
+eps,2020,Q3,-2.72,xbrl:EarningsPerShareDiluted,xbrl
+eps,2021,FY,-3.2,xbrl:EarningsPerShareDiluted,xbrl
+eps,2021,Q1,-1.0,xbrl:EarningsPerShareDiluted,xbrl
+eps,2021,Q2,-0.35,xbrl:EarningsPerShareDiluted,xbrl
+eps,2021,Q3,-1.02,xbrl:EarningsPerShareDiluted,xbrl
+eps,2021,Q4,-0.95,https://www.sec.gov/Archives/edgar/data/1568651/000156865122000006/oscr-4q21xpressrelease.htm,"release-table:Net loss per share attributable to Oscar Health, Inc., basic"
+eps,2022,FY,-2.85,xbrl:EarningsPerShareDiluted,xbrl
+eps,2022,Q1,-0.36,xbrl:EarningsPerShareDiluted,xbrl
+eps,2022,Q2,-0.53,xbrl:EarningsPerShareDiluted,xbrl
+eps,2022,Q3,-0.91,xbrl:EarningsPerShareDiluted,xbrl
+eps,2022,Q4,-1.05,https://www.sec.gov/Archives/edgar/data/1568651/000156865123000006/oscr-4q22xpressrelease.htm,"release-table:Net loss per share attributable to Oscar Health, Inc., basic"
+eps,2023,FY,-1.22,xbrl:EarningsPerShareDiluted,xbrl
+eps,2023,Q1,-0.18,xbrl:EarningsPerShareDiluted,xbrl
+eps,2023,Q2,-0.07,xbrl:EarningsPerShareDiluted,xbrl
+eps,2023,Q3,-0.29,xbrl:EarningsPerShareDiluted,xbrl
+eps,2023,Q4,-0.66,https://www.sec.gov/Archives/edgar/data/1568651/000156865124000004/oscr-4q23xpressrelease.htm,"release-table:Net loss per share attributable to Oscar Health, Inc., basic"
+eps,2024,FY,0.1,xbrl:EarningsPerShareDiluted,xbrl
+eps,2024,Q1,0.62,xbrl:EarningsPerShareDiluted,xbrl
+eps,2024,Q2,0.2,xbrl:EarningsPerShareDiluted,xbrl
+eps,2024,Q3,-0.22,xbrl:EarningsPerShareDiluted,xbrl
+eps,2025,FY,-1.69,xbrl:EarningsPerShareDiluted,xbrl
+eps,2025,Q1,0.92,xbrl:EarningsPerShareDiluted,xbrl
+eps,2025,Q2,-0.89,xbrl:EarningsPerShareDiluted,xbrl
+eps,2025,Q3,-0.53,xbrl:EarningsPerShareDiluted,xbrl
+eps,2026,Q1,2.07,xbrl:EarningsPerShareDiluted,xbrl
+eps,2026,Q2,1.1,xbrl:EarningsPerShareDiluted,xbrl
+eps,2026,Q3,0.49,xbrl:EarningsPerShareDiluted,xbrl
+membership,2021,Q1,542220.0,https://www.sec.gov/Archives/edgar/data/1568651/000156865121000005/oscr-1q21xpressrelease.htm,release-table:Members
+membership,2021,Q2,563114.0,https://www.sec.gov/Archives/edgar/data/1568651/000156865121000016/oscr-2q21xpressrelease.htm,release-table:Total Members
+membership,2021,Q3,594284.0,https://www.sec.gov/Archives/edgar/data/1568651/000162828021022811/oscr-3q21xpressrelease.htm,release-table:Total Members
+membership,2021,Q4,598169.0,https://www.sec.gov/Archives/edgar/data/1568651/000156865122000006/oscr-4q21xpressrelease.htm,release-table:Total Members
+membership,2022,Q1,1073595.0,https://www.sec.gov/Archives/edgar/data/1568651/000156865122000019/oscr-1q22xpressrelease.htm,release-table:Total Members
+membership,2022,Q2,1036720.0,https://www.sec.gov/Archives/edgar/data/1568651/000156865122000036/oscr-2q22xpressrelease.htm,release-table:Total Members
+membership,2022,Q3,1075445.0,https://www.sec.gov/Archives/edgar/data/1568651/000156865122000054/oscr-3q22xpressrelease.htm,release-table:Total Members
+membership,2022,Q4,1151483.0,https://www.sec.gov/Archives/edgar/data/1568651/000156865123000006/oscr-4q22xpressrelease.htm,release-table:Total Members
+membership,2023,Q1,1017332.0,https://www.sec.gov/Archives/edgar/data/1568651/000156865123000026/oscr-1q23xpressrelease.htm,release-table:Total Members
+membership,2023,Q2,970543.0,https://www.sec.gov/Archives/edgar/data/1568651/000156865123000043/oscr-2q23xpressrelease.htm,release-table:Total Members
+membership,2023,Q3,983160.0,https://www.sec.gov/Archives/edgar/data/1568651/000156865123000054/oscr-3q23xpressrelease.htm,release-table:Total Members
+membership,2023,Q4,1036283.0,https://www.sec.gov/Archives/edgar/data/1568651/000156865124000004/oscr-4q23xpressrelease.htm,release-table:Total Members
+membership,2024,Q1,1448408.0,https://www.sec.gov/Archives/edgar/data/1568651/000156865124000013/oscr-1q24xpressrelease.htm,release-table:Total Members (2)
+membership,2024,Q2,1580725.0,https://www.sec.gov/Archives/edgar/data/1568651/000156865124000021/oscr-2q24xpressrelease.htm,release-table:Total Members (2)
+membership,2024,Q3,1654284.0,https://www.sec.gov/Archives/edgar/data/1568651/000156865124000029/oscr-3q24xpressrelease.htm,release-table:Total Members (2)
+membership,2024,Q4,1676970.0,https://www.sec.gov/Archives/edgar/data/1568651/000156865125000005/oscarhealthfourthquarteran.htm,release-table:Total Members (2)
+membership,2025,Q1,2039467.0,https://www.sec.gov/Archives/edgar/data/1568651/000156865125000012/oscarhealthfirstquarter202.htm,release-table:Total Members (2)
+membership,2025,Q2,2027148.0,https://www.sec.gov/Archives/edgar/data/1568651/000156865125000021/oscarhealthsecondquarter20.htm,release-table:Total Members (2)
+membership,2025,Q3,2116904.0,https://www.sec.gov/Archives/edgar/data/1568651/000156865125000035/oscarhealththirdquarter202.htm,release-table:Total Members (2)
+membership,2025,Q4,2042449.0,https://www.sec.gov/Archives/edgar/data/1568651/000156865126000008/oscarhealthfourthquarteran.htm,release-table:Total Members (2)
+membership,2026,Q1,3174489.0,https://www.sec.gov/Archives/edgar/data/1568651/000156865126000036/oscarhealthfirstquarter202.htm,release-table:Total Members
+membership,2026,Q2,2963002.0,https://www.sec.gov/Archives/edgar/data/1568651/000156865126000066/oscarhealthsecondquarter20.htm,release-table:Total Members (3)
+membership,2026,Q3,2691885.0,https://www.sec.gov/Archives/edgar/data/1568651/000156865126000082/oscarhealththirdquarter202.htm,release-table:Total Members (3)
+mlr,2021,FY,88.9,https://www.sec.gov/Archives/edgar/data/1568651/000156865122000006/oscr-4q21xpressrelease.htm,release-table:Medical Loss Ratio
+mlr,2021,Q1,74.4,https://www.sec.gov/Archives/edgar/data/1568651/000156865121000005/oscr-1q21xpressrelease.htm,release-table:Medical Loss Ratio
+mlr,2021,Q2,82.4,https://www.sec.gov/Archives/edgar/data/1568651/000156865121000016/oscr-2q21xpressrelease.htm,release-table:Medical Loss Ratio
+mlr,2021,Q3,99.7,https://www.sec.gov/Archives/edgar/data/1568651/000162828021022811/oscr-3q21xpressrelease.htm,release-table:Medical Loss Ratio
+mlr,2021,Q4,97.9,https://www.sec.gov/Archives/edgar/data/1568651/000156865122000006/oscr-4q21xpressrelease.htm,release-table:Medical Loss Ratio
+mlr,2022,FY,85.3,https://www.sec.gov/Archives/edgar/data/1568651/000156865123000006/oscr-4q22xpressrelease.htm,release-table:Medical Loss Ratio
+mlr,2022,Q1,77.4,https://www.sec.gov/Archives/edgar/data/1568651/000156865122000019/oscr-1q22xpressrelease.htm,release-table:Medical Loss Ratio
+mlr,2022,Q2,82.2,https://www.sec.gov/Archives/edgar/data/1568651/000156865122000036/oscr-2q22xpressrelease.htm,release-table:Medical Loss Ratio
+mlr,2022,Q3,89.9,https://www.sec.gov/Archives/edgar/data/1568651/000156865122000054/oscr-3q22xpressrelease.htm,release-table:Medical Loss Ratio
+mlr,2022,Q4,91.6,https://www.sec.gov/Archives/edgar/data/1568651/000156865123000006/oscr-4q22xpressrelease.htm,release-table:Medical Loss Ratio
+mlr,2023,FY,81.6,https://www.sec.gov/Archives/edgar/data/1568651/000156865124000004/oscr-4q23xpressrelease.htm,release-table:Medical Loss Ratio
+mlr,2023,Q1,76.3,https://www.sec.gov/Archives/edgar/data/1568651/000156865123000026/oscr-1q23xpressrelease.htm,release-table:Medical Loss Ratio
+mlr,2023,Q2,79.9,https://www.sec.gov/Archives/edgar/data/1568651/000156865123000043/oscr-2q23xpressrelease.htm,release-table:Medical Loss Ratio
+mlr,2023,Q3,83.8,https://www.sec.gov/Archives/edgar/data/1568651/000156865123000054/oscr-3q23xpressrelease.htm,release-table:Medical Loss Ratio
+mlr,2023,Q4,86.4,https://www.sec.gov/Archives/edgar/data/1568651/000156865124000004/oscr-4q23xpressrelease.htm,release-table:Medical Loss Ratio
+mlr,2024,FY,81.7,https://www.sec.gov/Archives/edgar/data/1568651/000156865125000005/oscarhealthfourthquarteran.htm,release-table:Medical Loss Ratio
+mlr,2024,Q1,74.2,https://www.sec.gov/Archives/edgar/data/1568651/000156865124000013/oscr-1q24xpressrelease.htm,release-table:Medical Loss Ratio (MLR)
+mlr,2024,Q2,79.0,https://www.sec.gov/Archives/edgar/data/1568651/000156865124000021/oscr-2q24xpressrelease.htm,release-table:Medical Loss Ratio (MLR)
+mlr,2024,Q3,84.6,https://www.sec.gov/Archives/edgar/data/1568651/000156865124000029/oscr-3q24xpressrelease.htm,release-table:Medical Loss Ratio (MLR)
+mlr,2024,Q4,88.1,https://www.sec.gov/Archives/edgar/data/1568651/000156865125000005/oscarhealthfourthquarteran.htm,release-table:Medical Loss Ratio
+mlr,2025,FY,87.4,https://www.sec.gov/Archives/edgar/data/1568651/000156865126000008/oscarhealthfourthquarteran.htm,release-table:Medical loss ratio
+mlr,2025,Q1,75.4,https://www.sec.gov/Archives/edgar/data/1568651/000156865125000012/oscarhealthfirstquarter202.htm,release-table:Medical loss ratio
+mlr,2025,Q2,91.1,https://www.sec.gov/Archives/edgar/data/1568651/000156865125000021/oscarhealthsecondquarter20.htm,release-table:Medical loss ratio
+mlr,2025,Q3,88.5,https://www.sec.gov/Archives/edgar/data/1568651/000156865125000035/oscarhealththirdquarter202.htm,release-table:Medical loss ratio
+mlr,2025,Q4,95.4,https://www.sec.gov/Archives/edgar/data/1568651/000156865126000008/oscarhealthfourthquarteran.htm,release-table:Medical loss ratio
+mlr,2026,Q1,70.5,https://www.sec.gov/Archives/edgar/data/1568651/000156865126000036/oscarhealthfirstquarter202.htm,release-table:Medical loss ratio (“MLR”)
+mlr,2026,Q2,79.2,https://www.sec.gov/Archives/edgar/data/1568651/000156865126000066/oscarhealthsecondquarter20.htm,release-table:Medical loss ratio (“MLR”)
+mlr,2026,Q3,84.0,https://www.sec.gov/Archives/edgar/data/1568651/000156865126000082/oscarhealththirdquarter202.htm,release-table:Medical loss ratio (“MLR”)
+net_income,2019,FY,-261.182,xbrl:NetIncomeLoss,xbrl
+net_income,2020,FY,-406.825,xbrl:NetIncomeLoss,xbrl
+net_income,2020,Q1,-96.879,xbrl:NetIncomeLoss,xbrl
+net_income,2020,Q2,-40.944,xbrl:NetIncomeLoss,xbrl
+net_income,2020,Q3,-79.132,xbrl:NetIncomeLoss,xbrl
+net_income,2020,Q4,-189.86999999999998,xbrl:NetIncomeLoss,xbrl
+net_income,2021,FY,-572.606,xbrl:NetIncomeLoss,xbrl
+net_income,2021,Q1,-88.881,xbrl:NetIncomeLoss,xbrl
+net_income,2021,Q2,-73.323,xbrl:NetIncomeLoss,xbrl
+net_income,2021,Q3,-211.481,xbrl:NetIncomeLoss,xbrl
+net_income,2021,Q4,-198.921,xbrl:NetIncomeLoss,xbrl
+net_income,2022,FY,-606.275,xbrl:NetIncomeLoss,xbrl
+net_income,2022,Q1,-75.152,xbrl:NetIncomeLoss,xbrl
+net_income,2022,Q2,-112.164,xbrl:NetIncomeLoss,xbrl
+net_income,2022,Q3,-192.913,xbrl:NetIncomeLoss,xbrl
+net_income,2022,Q4,-226.046,xbrl:NetIncomeLoss,xbrl
+net_income,2023,FY,-270.728,xbrl:NetIncomeLoss,xbrl
+net_income,2023,Q1,-39.772,xbrl:NetIncomeLoss,xbrl
+net_income,2023,Q2,-15.528,xbrl:NetIncomeLoss,xbrl
+net_income,2023,Q3,-65.398,xbrl:NetIncomeLoss,xbrl
+net_income,2023,Q4,-150.03000000000003,xbrl:NetIncomeLoss,xbrl
+net_income,2024,FY,25.432,xbrl:NetIncomeLoss,xbrl
+net_income,2024,Q1,177.368,xbrl:NetIncomeLoss,xbrl
+net_income,2024,Q2,56.207,xbrl:NetIncomeLoss,xbrl
+net_income,2024,Q3,-54.596,xbrl:NetIncomeLoss,xbrl
+net_income,2024,Q4,-153.54700000000003,xbrl:NetIncomeLoss,xbrl
+net_income,2025,FY,-443.151,xbrl:NetIncomeLoss,xbrl
+net_income,2025,Q1,275.271,xbrl:NetIncomeLoss,xbrl
+net_income,2025,Q2,-228.361,xbrl:NetIncomeLoss,xbrl
+net_income,2025,Q3,-137.45,xbrl:NetIncomeLoss,xbrl
+net_income,2025,Q4,-352.611,xbrl:NetIncomeLoss,xbrl
+net_income,2026,Q1,678.996,xbrl:NetIncomeLoss,xbrl
+net_income,2026,Q2,361.808,xbrl:NetIncomeLoss,xbrl
+net_income,2026,Q3,167.281,xbrl:NetIncomeLoss,xbrl
+op_income,2019,FY,-259.389,xbrl:OperatingIncomeLoss,xbrl
+op_income,2020,FY,-402.266,xbrl:OperatingIncomeLoss,xbrl
+op_income,2020,Q1,-95.948,xbrl:OperatingIncomeLoss,xbrl
+op_income,2020,Q2,-39.351,xbrl:OperatingIncomeLoss,xbrl
+op_income,2020,Q3,-80.13,xbrl:OperatingIncomeLoss,xbrl
+op_income,2020,Q4,-186.83700000000002,xbrl:OperatingIncomeLoss,xbrl
+op_income,2021,FY,-544.481,xbrl:OperatingIncomeLoss,xbrl
+op_income,2021,Q1,-64.041,xbrl:OperatingIncomeLoss,xbrl
+op_income,2021,Q2,-72.506,xbrl:OperatingIncomeLoss,xbrl
+op_income,2021,Q3,-211.68,xbrl:OperatingIncomeLoss,xbrl
+op_income,2021,Q4,-196.25400000000002,xbrl:OperatingIncomeLoss,xbrl
+op_income,2022,FY,-589.867,xbrl:OperatingIncomeLoss,xbrl
+op_income,2022,Q1,-68.529,xbrl:OperatingIncomeLoss,xbrl
+op_income,2022,Q2,-106.487,xbrl:OperatingIncomeLoss,xbrl
+op_income,2022,Q3,-192.372,xbrl:OperatingIncomeLoss,xbrl
+op_income,2022,Q4,-222.47899999999998,xbrl:OperatingIncomeLoss,xbrl
+op_income,2023,FY,-235.615,xbrl:OperatingIncomeLoss,xbrl
+op_income,2023,Q1,-25.365,xbrl:OperatingIncomeLoss,xbrl
+op_income,2023,Q2,-6.529,xbrl:OperatingIncomeLoss,xbrl
+op_income,2023,Q3,-58.244,xbrl:OperatingIncomeLoss,xbrl
+op_income,2023,Q4,-145.477,xbrl:OperatingIncomeLoss,xbrl
+op_income,2024,FY,57.265,xbrl:OperatingIncomeLoss,xbrl
+op_income,2024,Q1,185.558,xbrl:OperatingIncomeLoss,xbrl
+op_income,2024,Q2,67.812,xbrl:OperatingIncomeLoss,xbrl
+op_income,2024,Q3,-48.374,xbrl:OperatingIncomeLoss,xbrl
+op_income,2024,Q4,-147.731,xbrl:OperatingIncomeLoss,xbrl
+op_income,2025,FY,-396.357,xbrl:OperatingIncomeLoss,xbrl
+op_income,2025,Q1,297.123,xbrl:OperatingIncomeLoss,xbrl
+op_income,2025,Q2,-230.483,xbrl:OperatingIncomeLoss,xbrl
+op_income,2025,Q3,-129.25,xbrl:OperatingIncomeLoss,xbrl
+op_income,2025,Q4,-333.747,xbrl:OperatingIncomeLoss,xbrl
+op_income,2026,Q1,704.085,xbrl:OperatingIncomeLoss,xbrl
+op_income,2026,Q2,388.635,xbrl:OperatingIncomeLoss,xbrl
+op_income,2026,Q3,178.018,xbrl:OperatingIncomeLoss,xbrl
+revenue,2019,FY,488.188,xbrl:Revenues,xbrl
+revenue,2020,FY,462.801,xbrl:Revenues,xbrl
+revenue,2020,Q1,88.103,xbrl:Revenues,xbrl
+revenue,2020,Q2,115.325,xbrl:Revenues,xbrl
+revenue,2020,Q3,101.7,xbrl:Revenues,xbrl
+revenue,2020,Q4,157.673,xbrl:Revenues,xbrl
+revenue,2021,FY,1838.715,xbrl:Revenues,xbrl
+revenue,2021,Q1,369.388,xbrl:Revenues,xbrl
+revenue,2021,Q2,529.281,xbrl:Revenues,xbrl
+revenue,2021,Q3,443.979,xbrl:Revenues,xbrl
+revenue,2021,Q4,496.067,xbrl:Revenues,xbrl
+revenue,2022,FY,3963.638,xbrl:Revenues,xbrl
+revenue,2022,Q1,972.765,xbrl:Revenues,xbrl
+revenue,2022,Q2,1017.319,xbrl:Revenues,xbrl
+revenue,2022,Q3,978.427,xbrl:Revenues,xbrl
+revenue,2022,Q4,995.127,xbrl:Revenues,xbrl
+revenue,2023,FY,5862.869,xbrl:Revenues,xbrl
+revenue,2023,Q1,1469.685,xbrl:Revenues,xbrl
+revenue,2023,Q2,1521.535,xbrl:Revenues,xbrl
+revenue,2023,Q3,1439.991,xbrl:Revenues,xbrl
+revenue,2023,Q4,1431.6579999999994,xbrl:Revenues,xbrl
+revenue,2024,FY,9177.564,xbrl:Revenues,xbrl
+revenue,2024,Q1,2142.305,xbrl:Revenues,xbrl
+revenue,2024,Q2,2219.341,xbrl:Revenues,xbrl
+revenue,2024,Q3,2423.482,xbrl:Revenues,xbrl
+revenue,2024,Q4,2392.4360000000006,xbrl:Revenues,xbrl
+revenue,2025,FY,11701.427,xbrl:Revenues,xbrl
+revenue,2025,Q1,3046.263,xbrl:Revenues,xbrl
+revenue,2025,Q2,2863.945,xbrl:Revenues,xbrl
+revenue,2025,Q3,2985.984,xbrl:Revenues,xbrl
+revenue,2025,Q4,2805.2350000000006,xbrl:Revenues,xbrl
+revenue,2026,Q1,4647.194,xbrl:Revenues,xbrl
+revenue,2026,Q2,4880.22,xbrl:Revenues,xbrl
+revenue,2026,Q3,5139.298,xbrl:Revenues,xbrl
+sga_ratio,2021,FY,21.8,https://www.sec.gov/Archives/edgar/data/1568651/000156865122000006/oscr-4q21xpressrelease.htm,release-table:InsuranceCo Administrative Expense Ratio
+sga_ratio,2021,Q1,19.8,https://www.sec.gov/Archives/edgar/data/1568651/000156865121000005/oscr-1q21xpressrelease.htm,release-table:InsuranceCo Administrative Expense Ratio
+sga_ratio,2021,Q2,19.8,https://www.sec.gov/Archives/edgar/data/1568651/000156865121000016/oscr-2q21xpressrelease.htm,release-table:InsuranceCo Administrative Expense Ratio
+sga_ratio,2021,Q3,23.1,https://www.sec.gov/Archives/edgar/data/1568651/000162828021022811/oscr-3q21xpressrelease.htm,release-table:InsuranceCo Administrative Expense Ratio
+sga_ratio,2021,Q4,24.5,https://www.sec.gov/Archives/edgar/data/1568651/000156865122000006/oscr-4q21xpressrelease.htm,release-table:InsuranceCo Administrative Expense Ratio
+sga_ratio,2022,FY,20.6,https://www.sec.gov/Archives/edgar/data/1568651/000156865123000006/oscr-4q22xpressrelease.htm,release-table:InsuranceCo Administrative Expense Ratio
+sga_ratio,2022,Q1,19.8,https://www.sec.gov/Archives/edgar/data/1568651/000156865122000019/oscr-1q22xpressrelease.htm,release-table:InsuranceCo Administrative Expense Ratio
+sga_ratio,2022,Q2,19.5,https://www.sec.gov/Archives/edgar/data/1568651/000156865122000036/oscr-2q22xpressrelease.htm,release-table:InsuranceCo Administrative Expense Ratio
+sga_ratio,2022,Q3,20.7,https://www.sec.gov/Archives/edgar/data/1568651/000156865122000054/oscr-3q22xpressrelease.htm,release-table:InsuranceCo Administrative Expense Ratio
+sga_ratio,2022,Q4,22.3,https://www.sec.gov/Archives/edgar/data/1568651/000156865123000006/oscr-4q22xpressrelease.htm,release-table:InsuranceCo Administrative Expense Ratio
+sga_ratio,2023,FY,17.9,https://www.sec.gov/Archives/edgar/data/1568651/000156865124000004/oscr-4q23xpressrelease.htm,release-table:InsuranceCo Administrative Expense Ratio
+sga_ratio,2023,Q1,18.6,https://www.sec.gov/Archives/edgar/data/1568651/000156865123000026/oscr-1q23xpressrelease.htm,release-table:InsuranceCo Administrative Expense Ratio
+sga_ratio,2023,Q2,16.7,https://www.sec.gov/Archives/edgar/data/1568651/000156865123000043/oscr-2q23xpressrelease.htm,release-table:InsuranceCo Administrative Expense Ratio
+sga_ratio,2023,Q3,17.4,https://www.sec.gov/Archives/edgar/data/1568651/000156865123000054/oscr-3q23xpressrelease.htm,release-table:InsuranceCo Administrative Expense Ratio
+sga_ratio,2023,Q4,18.8,https://www.sec.gov/Archives/edgar/data/1568651/000156865124000004/oscr-4q23xpressrelease.htm,release-table:InsuranceCo Administrative Expense Ratio
+sga_ratio,2024,FY,19.1,https://www.sec.gov/Archives/edgar/data/1568651/000156865125000005/oscarhealthfourthquarteran.htm,release-table:SG&A Expense Ratio
+sga_ratio,2024,Q1,18.4,https://www.sec.gov/Archives/edgar/data/1568651/000156865124000013/oscr-1q24xpressrelease.htm,release-table:SG&A Expense Ratio
+sga_ratio,2024,Q2,19.6,https://www.sec.gov/Archives/edgar/data/1568651/000156865124000021/oscr-2q24xpressrelease.htm,release-table:SG&A Expense Ratio
+sga_ratio,2024,Q3,19.0,https://www.sec.gov/Archives/edgar/data/1568651/000156865124000029/oscr-3q24xpressrelease.htm,release-table:SG&A Expense Ratio
+sga_ratio,2024,Q4,19.5,https://www.sec.gov/Archives/edgar/data/1568651/000156865125000005/oscarhealthfourthquarteran.htm,release-table:SG&A Expense Ratio
+sga_ratio,2025,FY,17.5,https://www.sec.gov/Archives/edgar/data/1568651/000156865126000008/oscarhealthfourthquarteran.htm,release-table:SG&A expense ratio
+sga_ratio,2025,Q1,15.8,https://www.sec.gov/Archives/edgar/data/1568651/000156865125000012/oscarhealthfirstquarter202.htm,release-table:SG&A expense ratio
+sga_ratio,2025,Q2,18.7,https://www.sec.gov/Archives/edgar/data/1568651/000156865125000021/oscarhealthsecondquarter20.htm,release-table:SG&A expense ratio
+sga_ratio,2025,Q3,17.5,https://www.sec.gov/Archives/edgar/data/1568651/000156865125000035/oscarhealththirdquarter202.htm,release-table:SG&A expense ratio
+sga_ratio,2025,Q4,18.2,https://www.sec.gov/Archives/edgar/data/1568651/000156865126000008/oscarhealthfourthquarteran.htm,release-table:SG&A expense ratio
+sga_ratio,2026,Q1,15.2,https://www.sec.gov/Archives/edgar/data/1568651/000156865126000036/oscarhealthfirstquarter202.htm,"release-table:Selling, general, and administrative (“SG&A”) expense ratio"
+sga_ratio,2026,Q2,14.2,https://www.sec.gov/Archives/edgar/data/1568651/000156865126000066/oscarhealthsecondquarter20.htm,"release-table:Selling, general, and administrative (“SG&A”) expense ratio"
+sga_ratio,2026,Q3,14.0,https://www.sec.gov/Archives/edgar/data/1568651/000156865126000082/oscarhealththirdquarter202.htm,"release-table:Selling, general, and administrative (“SG&A”) expense ratio"

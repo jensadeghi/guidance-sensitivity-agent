@@ -1,0 +1,180 @@
+"""Write CSVs, charts and a markdown report."""
+from __future__ import annotations
+
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+from .metrics import METRICS
+from .score import label
+
+
+def fmt(metric, v):
+    if v is None or (isinstance(v, float) and np.isnan(v)):
+        return "–"
+    k = METRICS[metric]["kind"]
+    if k == "pct":
+        return f"{v:.1f}%"
+    if k == "eps":
+        return f"${v:.2f}"
+    if k == "count":
+        return f"{v/1e6:.2f}M" if abs(v) >= 1e6 else f"{v:,.0f}"
+    return f"${v/1000:.2f}B" if abs(v) >= 1000 else f"${v:,.0f}M"
+
+
+def fmt_rng(metric, lo, hi):
+    if pd.isna(lo) and pd.isna(hi):
+        return "–"
+    if pd.isna(hi):
+        return f"≥{fmt(metric, lo)}"
+    if pd.isna(lo):
+        return f"≤{fmt(metric, hi)}"
+    if lo == hi:
+        return fmt(metric, lo)
+    return f"{fmt(metric, lo)} – {fmt(metric, hi)}"
+
+
+def gap(metric, v):
+    if v is None or pd.isna(v):
+        return "–"
+    k = METRICS[metric]["kind"]
+    if k == "pct":
+        return f"{v:+.1f}pp"
+    if k == "eps":
+        return f"{v:+.2f}"
+    return f"{v:+,.0f}M"
+
+
+def fav(metric, v):
+    if v is None or pd.isna(v):
+        return "–"
+    unit = "pp" if METRICS[metric]["kind"] == "pct" else "$" if METRICS[metric]["kind"] == "eps" else "%"
+    if unit == "$":
+        return f"{v:+.2f}"
+    return f"{v:+.1f}{unit}"
+
+
+def charts(rev: pd.DataFrame, my: pd.DataFrame, outdir: Path):
+    for old in outdir.glob("chart_*.png"):
+        old.unlink()
+    paths = []
+    for m in rev.metric.unique():
+        sub = rev[rev.metric == m]
+        if sub.fiscal_year.nunique() < 1:
+            continue
+        fig, ax = plt.subplots(figsize=(10, 4.2))
+        years = sorted(sub.fiscal_year.unique())
+        cmap = plt.get_cmap("tab10")
+        for i, fy in enumerate(years):
+            g = sub[sub.fiscal_year == fy].sort_values("filed")
+            x = pd.to_datetime(g.filed)
+            c = cmap(i % 10)
+            lo = g.low.fillna(g.high)
+            hi = g.high.fillna(g.low)
+            ax.vlines(x, lo, hi, color=c, lw=6, alpha=.75, label=f"FY{fy} guide")
+            ax.plot(x, g["mid"], color=c, lw=1, alpha=.6)
+            a = my[(my.metric == m) & (my.fiscal_year == fy)]
+            if len(a) and pd.notna(a.actual.iloc[0]):
+                ax.hlines(a.actual.iloc[0], x.min(), pd.Timestamp(f"{fy+1}-03-01"), color=c, ls=":", lw=1.5)
+                ax.plot(pd.Timestamp(f"{fy+1}-03-01"), a.actual.iloc[0], marker="*", ms=12, color=c)
+        ax.set_title(f"{METRICS[m]['name']}: full-year guidance ranges by date issued (★ = actual)"
+                     + ("   [lower is better]" if METRICS[m]["better"] < 0 else ""), fontsize=10)
+        ax.legend(fontsize=7, ncol=min(len(years), 6), loc="best")
+        ax.grid(alpha=.3)
+        fig.tight_layout()
+        p = outdir / f"chart_{m}.png"
+        fig.savefig(p, dpi=130)
+        plt.close(fig)
+        paths.append(p)
+    return paths
+
+
+def write(ticker, name, outdir: Path, guides, rev, act, my, streaks, mgmt_tl, eras, releases, warnings):
+    outdir.mkdir(parents=True, exist_ok=True)
+    guides.to_csv(outdir / "guidance_raw.csv", index=False)
+    rev.to_csv(outdir / "guidance_log.csv", index=False)
+    act.to_csv(outdir / "actuals.csv", index=False)
+    my.to_csv(outdir / "scorecard_by_metric_year.csv", index=False)
+    streaks.to_csv(outdir / "raise_streaks.csv", index=False)
+    mgmt_tl.to_csv(outdir / "management_timeline.csv", index=False)
+    releases.to_csv(outdir / "earnings_releases.csv", index=False)
+    chart_paths = charts(rev, my, outdir)
+
+    L = [f"# {ticker} guidance sandbagging report", "", f"*{name}* · {len(releases)} earnings releases parsed · "
+         f"fiscal years {int(my.fiscal_year.min()) if len(my) else '–'}–{int(my.fiscal_year.max()) if len(my) else '–'}", ""]
+    if len(my):
+        yr = my.groupby("fiscal_year").sandbag_score.mean().round()
+        overall = my.sandbag_score.mean()
+        done = my[my.status == "complete"]
+        L += [f"**Overall sandbag score: {overall:.0f}/100 ({label(overall)})** — share of signals that look like "
+              "conservative guiding (beat initial midpoint, finish above the top of the initial range, raise without cuts, "
+              f"beat the final guide, beat the implied Q4). Scored over {done.fiscal_year.nunique()} completed fiscal years; "
+              "the current year is shown but not scored until its actuals are out.", ""]
+        L += ["## Score by fiscal year", "", "| FY | Score | Read | Raises | Cuts | Q4 flags |", "|---|---|---|---|---|---|"]
+        for fy, s in yr.items():
+            sub = my[my.fiscal_year == fy]
+            flags = "; ".join(f"{METRICS[r.metric]['name']}: {r.q4_flag}" for r in sub.itertuples() if r.q4_flag)
+            sc = "in progress" if pd.isna(s) else f"{s:.0f}"
+            rd = "not scored yet" if pd.isna(s) else label(s)
+            L.append(f"| {fy} | {sc} | {rd} | {int(sub.n_raises.sum())} | {int(sub.n_cuts.sum())} | {flags or '–'} |")
+        L.append("")
+        L += ["## Initial guide vs final guide vs actual", "",
+              "Favourable deltas: positive = better for the company (for MLR/SG&A, a lower ratio than guided).", "",
+              "| Metric | FY | Initial guide (date) | Final guide | # raises / cuts | Actual | vs initial mid | vs initial range | Score |",
+              "|---|---|---|---|---|---|---|---|---|"]
+        for r in my.sort_values(["metric", "fiscal_year"]).itertuples():
+            L.append(f"| {METRICS[r.metric]['name']} | {r.fiscal_year} | {fmt_rng(r.metric, r.initial_low, r.initial_high)} ({r.initial_date}) | "
+                     f"{fmt_rng(r.metric, r.final_low, r.final_high)} | {r.n_raises} / {r.n_cuts} | {fmt(r.metric, r.actual)} | "
+                     f"{fav(r.metric, r.actual_vs_initial_mid_fav)} | {r.vs_initial_range or '–'} | {'' if pd.isna(r.sandbag_score) else int(r.sandbag_score)} |")
+        L.append("")
+        q4 = my[my.implied_q4_mid.notna()]
+        if len(q4):
+            L += ["## Implied Q4 (full-year guide after Q3 minus Q1–Q3 actuals)", "",
+                  "Seasonal expectation = Q3 actual adjusted by the median Q4-vs-Q3 move of prior years. Gaps are favourable-signed "
+                  "and in the metric's own units: a negative gap means the guide implies a weaker Q4 than normal (cushion), "
+                  "a positive gap means management needs a better-than-normal Q4 to hit the guide (aggressive).", "",
+                  "| Metric | FY | Q3 actual | Implied Q4 (mid) | Seasonal Q4 | Implied vs seasonal | Actual Q4 | Actual vs implied | Flag |",
+                  "|---|---|---|---|---|---|---|---|---|"]
+            for r in q4.sort_values(["metric", "fiscal_year"]).itertuples():
+                L.append(f"| {METRICS[r.metric]['name']} | {r.fiscal_year} | {fmt(r.metric, r.q3_actual)} | {fmt(r.metric, r.implied_q4_mid)} | "
+                         f"{fmt(r.metric, r.seasonal_q4)} | {gap(r.metric, r.implied_q4_vs_seasonal_fav)} | {fmt(r.metric, r.q4_actual)} | "
+                         f"{gap(r.metric, r.q4_actual_vs_implied_fav)} | {r.q4_flag or '–'} |")
+            L.append("")
+    if len(streaks):
+        best = int(streaks.raise_streak.max())
+        L += ["## Raise cadence", "", f"Longest run of consecutive releases with a raise and no cuts: **{best}**.", "",
+              "| Release | Raises | Cuts | Verdict | Streak |", "|---|---|---|---|---|"]
+        for r in streaks.itertuples():
+            L.append(f"| {r.filed} | {r.raises} | {r.cuts} | {r.verdict} | {r.raise_streak} |")
+        L.append("")
+    if len(eras):
+        L += ["## Does guidance style shift with management?", "",
+              "Each fiscal year is assigned to the CEO and CFO in the seat when its initial guide was issued.", "",
+              "| CEO | CFO | Head of IR | Fiscal years | Raises / cuts | Avg score | Read |", "|---|---|---|---|---|---|---|"]
+        for r in eras.itertuples():
+            sc = "–" if pd.isna(r.score) else f"{r.score:.0f}"
+            L.append(f"| {r.ceo or '?'} | {r.cfo or '?'} | {r.ir or '?'} | {r.years} | {r.raises} / {r.cuts} | {sc} | {label(r.score)} |")
+        L.append("")
+    if len(mgmt_tl):
+        L += ["## Management timeline (CEO, CFO, head of IR)", "", "| Date | Role | Person | Event | Origin |", "|---|---|---|---|---|"]
+        for r in mgmt_tl.itertuples():
+            ev = str(r.event).replace("|", "/")[:220]
+            L.append(f"| {r.date} | {r.role} | {r.person if isinstance(r.person, str) else ''} | {ev} | {r.origin} |")
+        L.append("")
+    for p in chart_paths:
+        L += [f"![{p.stem}]({p.name})", ""]
+    L += ["## Method and caveats", "",
+          "- Guidance is parsed from the press-release exhibit of every 8-K with Item 2.02. Tables headed outlook/guidance are read first, then sentences with guidance verbs. Hand corrections live in `data/<TICKER>/guidance_overrides.csv` and always win.",
+          "- GAAP actuals (revenue, operating income, net income, EPS) come from XBRL company facts; Q4 is FY minus 9M. MLR, SG&A ratio, adjusted EBITDA and membership come from release tables.",
+          "- Implied Q4 for ratios weights by total revenue, which approximates the premium base used for MLR.",
+          "- No consensus data is used (no paid feed). \"Beat\" here means against management's own guide, not the Street.",
+          "- A score near 100 means every signal points to conservative guiding; it says nothing about whether the conservatism is deliberate."]
+    if warnings:
+        L += ["", "### Run warnings", ""] + [f"- {w}" for w in warnings]
+    (outdir / "report.md").write_text("\n".join(L))
+    return outdir / "report.md"

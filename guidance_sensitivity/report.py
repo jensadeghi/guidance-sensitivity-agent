@@ -44,7 +44,7 @@ def gap(metric, v):
         return "–"
     k = METRICS[metric]["kind"]
     if k == "pct":
-        return f"{v:+.1f}pp"
+        return f"{v*100:+,.0f} bps"
     if k == "eps":
         return f"{v:+.2f}"
     return f"{v:+,.0f}M"
@@ -53,10 +53,12 @@ def gap(metric, v):
 def fav(metric, v):
     if v is None or pd.isna(v):
         return "–"
-    unit = "pp" if METRICS[metric]["kind"] == "pct" else "$" if METRICS[metric]["kind"] == "eps" else "%"
-    if unit == "$":
+    kind = METRICS[metric]["kind"]
+    if kind == "pct":
+        return f"{v*100:+,.0f} bps"
+    if kind == "eps":
         return f"{v:+.2f}"
-    return f"{v:+.1f}{unit}"
+    return f"{v:+.1f}%"
 
 
 def charts(rev: pd.DataFrame, my: pd.DataFrame, outdir: Path):
@@ -161,7 +163,16 @@ def revision_grid(rev: pd.DataFrame, my: pd.DataFrame, outdir: Path, ticker: str
             c = COLORS.get(r.event, "#e6e6e6")
             ax.add_patch(plt.Rectangle((j, i), 1, 1, color=c, ec="white", lw=1.5))
             txt_c = "white" if r.event in ("raise", "cut") else "#333333"
-            ax.text(j + .5, i + .5, short(m, r.low, r.high), ha="center", va="center", fontsize=5.6, color=txt_c)
+            label_txt = short(m, r.low, r.high)
+            if r.event in ("raise", "cut") and pd.notna(r.mid_change_fav):
+                raw = METRICS[m]["better"] * r.mid_change_fav  # actual direction of the move
+                if METRICS[m]["kind"] == "pct":
+                    label_txt += f"\n{raw*100:+.0f} bps"
+                elif METRICS[m]["kind"] == "usd":
+                    label_txt += f"\n{raw:+.1f}%"
+                else:
+                    label_txt += f"\n{raw:+.2f}"
+            ax.text(j + .5, i + .5, label_txt, ha="center", va="center", fontsize=5.6, color=txt_c)
         a = my[(my.metric == m) & (my.fiscal_year == fy)]
         if len(a) and pd.notna(a.actual.iloc[0]):
             beat = a.actual_vs_final_mid_fav.iloc[0] > 0
@@ -179,8 +190,8 @@ def revision_grid(rev: pd.DataFrame, my: pd.DataFrame, outdir: Path, ticker: str
         sp.set_visible(False)
     ax.tick_params(length=0)
     from matplotlib.patches import Patch
-    ax.legend(handles=[Patch(color=COLORS["raise"], label="Raised"),
-                       Patch(color=COLORS["cut"], label="Lowered"),
+    ax.legend(handles=[Patch(color=COLORS["raise"], label="Improved"),
+                       Patch(color=COLORS["cut"], label="Worsened"),
                        Patch(color=COLORS["maintain"], label="Held"),
                        Patch(color=COLORS["initial"], label="First guide"),
                        Patch(fc="white", ec="#2e9d4f", label="Actual vs final guide")],

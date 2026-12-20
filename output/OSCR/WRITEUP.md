@@ -32,13 +32,13 @@ their deductibles and MLR climbs through the year, so the norm already assumes a
 
 | FY | Metric | Q3 actual | Implied Q4 | Seasonal norm | Actual Q4 | Read |
 |---|---|---|---|---|---|---|
-| 2023 | MLR | 83.8% | 90.3% | 83.8% | 86.4% | Cushion; beat by 3.9pp |
+| 2023 | MLR | 83.8% | 90.3% | 83.8% | 86.4% | Cushion; beat by 390 bps |
 | 2023 | Adj. EBITDA | −$20M | −$121M | −$23M | −$112M | Cushion; small beat |
 | 2024 | Adj. EBITDA | −$12M | −$114M | −$41M | −$113M | Cushion; landed on it |
 | 2025 | Op. income | −$129M | −$187M | −$216M | −$334M | **Aggressive; missed by $146M** |
-| 2025 | MLR | 88.5% | 91.7% | 90.7% | 95.4% | Missed by 3.7pp |
+| 2025 | MLR | 88.5% | 91.7% | 90.7% | 95.4% | Missed by 370 bps |
 | **2026** | **Op. income** | **+$178M** | **−$371M** | **+$91M** | due Feb 2027 | **Cushion of ~$460M** |
-| **2026** | **MLR** | **84.0%** | **90.4%** | **86.6%** | due Feb 2027 | **Cushion of ~3.8pp** |
+| **2026** | **MLR** | **84.0%** | **90.4%** | **86.6%** | due Feb 2027 | **Cushion of ~380 bps** |
 | **2026** | **Revenue** | **$5.14B** | **$4.48B** | **$5.11B** | due Feb 2027 | **Implies a 13% drop from Q3** |
 
 Part of the implied revenue drop may be real. Membership fell from 3.17M at the end of Q1 2026 to 2.69M at the end

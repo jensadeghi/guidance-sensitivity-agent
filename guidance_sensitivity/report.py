@@ -179,7 +179,7 @@ def write(ticker, name, outdir: Path, guides, rev, act, my, streaks, mgmt_tl, er
     chart_paths = charts(rev, my, outdir)
     grid = revision_grid(rev, my, outdir, ticker)
 
-    L = [f"# {ticker} guidance sandbagging report", "", f"*{name}* · {len(releases)} earnings releases parsed · "
+    L = [f"# {ticker} guidance sensitivity report", "", f"*{name}* · {len(releases)} earnings releases parsed · "
          f"fiscal years {int(my.fiscal_year.min()) if len(my) else '–'}–{int(my.fiscal_year.max()) if len(my) else '–'}", ""]
     if len(my):
         yr = my.groupby("fiscal_year").sandbag_score.mean().round()

@@ -1,4 +1,4 @@
-# OSCR guidance sandbagging report
+# OSCR guidance sensitivity report
 
 *Oscar Health, Inc.* · 27 earnings releases parsed · fiscal years 2021–2026
 

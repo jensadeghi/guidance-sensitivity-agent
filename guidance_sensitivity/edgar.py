@@ -14,8 +14,8 @@ from pathlib import Path
 
 import requests
 
-UA = os.environ.get("SEC_USER_AGENT", "guidance-sandbag/0.1 research-tool admin@example.com")
-CACHE = Path(os.environ.get("GUIDANCE_CACHE", Path.home() / ".cache" / "guidance-sandbag"))
+UA = os.environ.get("SEC_USER_AGENT", "guidance-sensitivity-agent/0.1 research-tool admin@example.com")
+CACHE = Path(os.environ.get("GUIDANCE_CACHE", Path.home() / ".cache" / "guidance-sensitivity-agent"))
 _MIN_INTERVAL = 0.15
 _last = [0.0]
 

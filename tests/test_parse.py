@@ -1,7 +1,7 @@
 """Offline tests for the guidance parser (no network)."""
 import pandas as pd
 
-from guidance_sandbag import parse, score
+from guidance_sensitivity import parse, score
 
 TABLE = """<html><body><p>Oscar Health Announces Results for Second Quarter 2026 and Raises Full Year 2026 Outlook</p>
 <p>2026 Financial Guidance Summary</p><table>

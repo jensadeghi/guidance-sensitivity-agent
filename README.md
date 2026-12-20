@@ -1,4 +1,4 @@
-# guidance-sandbag
+# Guidance Sensitivity Agent
 
 Is management sandbagging its guidance? This tool pulls every full-year guide a company has given in its SEC
 8-K earnings releases (and in Reg FD 8-Ks such as investor-day updates), lines each guide up against what the
@@ -7,8 +7,8 @@ company then reported, and scores the pattern.
 ```bash
 pip install -r requirements.txt
 export SEC_USER_AGENT="Your Name you@example.com"   # SEC asks for a contact in the User-Agent
-python -m guidance_sandbag OSCR                      # 10-year lookback (or full public history)
-python -m guidance_sandbag CNC --years 5 --metrics revenue adj_eps eps
+python -m guidance_sensitivity OSCR                      # 10-year lookback (or full public history)
+python -m guidance_sensitivity CNC --years 5 --metrics revenue adj_eps eps
 ```
 
 Output goes to `output/<TICKER>/`: `report.md` (the readout), charts, and CSVs for every step so you can audit them.
@@ -48,7 +48,7 @@ fiscal years by who was in the seat when the year's first guide was issued.
 ## Metrics
 
 `revenue`, `mlr`, `sga_ratio`, `op_income`, `adj_ebitda`, `adj_op_income`, `net_income`, `eps`, `adj_eps`,
-`membership`. Labels and synonyms are in `guidance_sandbag/metrics.py`; add a metric by adding an entry there.
+`membership`. Labels and synonyms are in `guidance_sensitivity/metrics.py`; add a metric by adding an entry there.
 Metrics a company never guides are skipped.
 
 ## Data sources (all public, no paid feeds)

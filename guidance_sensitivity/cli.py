@@ -1,7 +1,7 @@
-"""guidance-sandbag CLI.
+"""Guidance Sensitivity Agent CLI.
 
-    python -m guidance_sandbag OSCR                    # full run, 10-year lookback
-    python -m guidance_sandbag AAPL --years 5 --metrics revenue eps
+    python -m guidance_sensitivity OSCR                    # full run, 10-year lookback
+    python -m guidance_sensitivity AAPL --years 5 --metrics revenue eps
 """
 from __future__ import annotations
 

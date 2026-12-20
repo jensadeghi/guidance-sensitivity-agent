@@ -73,6 +73,26 @@ Seasonal expectation = Q3 actual adjusted by the median Q4-vs-Q3 move of prior y
 
 ## Raise / cut history (red = lowered, green = raised)
 
+### Revenue
+
+Metrics guided: Total revenue.
+
+![Revenue](chart_raises_cuts_revenue.png)
+
+### Margins and cost ratios
+
+Metrics guided: Medical loss ratio, SG&A expense ratio.
+
+![Margins and cost ratios](chart_raises_cuts_margins.png)
+
+### EPS and earnings
+
+Metrics guided: Operating income (GAAP), Adjusted EBITDA. The company gave no EPS guidance, so this chart shows its earnings guidance instead.
+
+![EPS and earnings](chart_raises_cuts_earnings.png)
+
+### All metrics
+
 ![raises and cuts](chart_raises_cuts.png)
 
 Green means the change is better for the company (for MLR and SG&A ratio, that is a *lower* ratio).

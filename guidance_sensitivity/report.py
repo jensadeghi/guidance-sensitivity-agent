@@ -107,7 +107,8 @@ def short(metric, lo, hi):
             return f"{v:.1f}"
         if k == "eps":
             return f"{v:.2f}"
-        return f"{v/1000:.1f}B" if abs(v) >= 1000 else f"{v:.0f}"
+        t = f"{abs(v)/1000:.1f}B" if abs(v) >= 1000 else f"{abs(v):.0f}"
+        return f"({t})" if v < 0 else t
     if pd.isna(hi):
         return "≥" + f(lo)
     if pd.isna(lo):
@@ -115,8 +116,19 @@ def short(metric, lo, hi):
     return f(lo) if lo == hi else f"{f(lo)}–{f(hi)}"
 
 
-def revision_grid(rev: pd.DataFrame, my: pd.DataFrame, outdir: Path, ticker: str):
+GROUPS = {
+    "revenue": ("Revenue", ["revenue"]),
+    "margins": ("Margins and cost ratios", ["mlr", "sga_ratio"]),
+    "earnings": ("EPS and earnings", ["eps", "adj_eps", "net_income", "op_income", "adj_op_income", "adj_ebitda"]),
+}
+
+
+def revision_grid(rev: pd.DataFrame, my: pd.DataFrame, outdir: Path, ticker: str, metrics=None, name="raises_cuts", title=None):
     """Red/green grid: one row per metric-year, one column per release that touched guidance."""
+    if metrics is not None:
+        rev = rev[rev.metric.isin(metrics)]
+        if not len(rev):
+            return None
     rev = rev.sort_values("filed")
     dates = sorted(rev.filed.unique())
     keys = [(m, fy) for m in rev.metric.unique() for fy in sorted(rev[rev.metric == m].fiscal_year.unique())]
@@ -159,9 +171,9 @@ def revision_grid(rev: pd.DataFrame, my: pd.DataFrame, outdir: Path, ticker: str
                        Patch(color=COLORS["initial"], label="First guide"),
                        Patch(fc="white", ec="#2e9d4f", label="Actual: green = beat final guide midpoint, red = missed")],
               loc="upper center", bbox_to_anchor=(.5, -0.02), ncol=3, fontsize=7, frameon=False)
-    ax.set_title(f"{ticker}: full-year guidance by release ($M unless B; ratios in %)", fontsize=10, pad=28)
+    ax.set_title(f"{ticker}: {title or 'full-year guidance'} by release ($M unless B; ratios in %)", fontsize=10, pad=28)
     fig.tight_layout()
-    p = outdir / "chart_raises_cuts.png"
+    p = outdir / f"chart_{name}.png"
     fig.savefig(p, dpi=150, bbox_inches="tight")
     plt.close(fig)
     return p
@@ -178,6 +190,12 @@ def write(ticker, name, outdir: Path, guides, rev, act, my, streaks, mgmt_tl, er
     releases.to_csv(outdir / "earnings_releases.csv", index=False)
     chart_paths = charts(rev, my, outdir)
     grid = revision_grid(rev, my, outdir, ticker)
+    group_grids = []
+    for key, (gtitle, mets) in GROUPS.items():
+        gp = revision_grid(rev, my, outdir, ticker, mets, f"raises_cuts_{key}", gtitle)
+        if gp:
+            used = [METRICS[m]["name"] for m in mets if m in set(rev.metric)]
+            group_grids.append((gtitle, gp, used))
 
     L = [f"# {ticker} guidance sensitivity report", "", f"*{name}* · {len(releases)} earnings releases parsed · "
          f"fiscal years {int(my.fiscal_year.min()) if len(my) else '–'}–{int(my.fiscal_year.max()) if len(my) else '–'}", ""]
@@ -219,8 +237,11 @@ def write(ticker, name, outdir: Path, guides, rev, act, my, streaks, mgmt_tl, er
                          f"{fmt(r.metric, r.seasonal_q4)} | {gap(r.metric, r.implied_q4_vs_seasonal_fav)} | {fmt(r.metric, r.q4_actual)} | "
                          f"{gap(r.metric, r.q4_actual_vs_implied_fav)} | {r.q4_flag or '–'} |")
             L.append("")
-    L += ["## Raise / cut history (red = lowered, green = raised)", "",
-          f"![raises and cuts]({grid.name})", "",
+    L += ["## Raise / cut history (red = lowered, green = raised)", ""]
+    for gtitle, gp, used in group_grids:
+        L += [f"### {gtitle}", "", f"Metrics guided: {', '.join(used)}." + ("" if "EPS" not in gtitle or any("EPS" in u for u in used)
+              else " The company gave no EPS guidance, so this chart shows its earnings guidance instead."), "", f"![{gtitle}]({gp.name})", ""]
+    L += ["### All metrics", "", f"![raises and cuts]({grid.name})", "",
           "Green means the change is better for the company (for MLR and SG&A ratio, that is a *lower* ratio).", "",
           "| Release | Metric | FY | New guide | Change | vs prior midpoint |", "|---|---|---|---|---|---|"]
     icon = {"raise": "🟢 raised", "cut": "🔴 lowered", "maintain": "⚪ held", "narrow": "⚪ narrowed", "initial": "🔵 first guide"}

@@ -15,7 +15,7 @@ Output goes to `output/<TICKER>/`: `report.md` (the readout), charts, and CSVs f
 
 The first run is **Oscar Health (OSCR)**. See [`output/OSCR/WRITEUP.md`](output/OSCR/WRITEUP.md) for the
 conclusions, [`output/OSCR/report.md`](output/OSCR/report.md) for the full tables, and
-[`chart_raises_cuts.png`](output/OSCR/chart_raises_cuts.png) for the red/green raise-and-cut grid.
+[`chart_raises_cuts.png`](output/OSCR/chart_raises_cuts.png) for the red/green raise-and-cut grid (also split into revenue, margins, and EPS/earnings charts).
 
 ## What it measures
 

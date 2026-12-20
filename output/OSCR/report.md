@@ -71,6 +71,107 @@ Seasonal expectation = Q3 actual adjusted by the median Q4-vs-Q3 move of prior y
 | SG&A expense ratio | 2025 | 17.5% | 17.5% | 18.9% | +1.4pp | 18.2% | -0.7pp | AGGRESSIVE: needs a Q4 better than seasonal norm |
 | SG&A expense ratio | 2026 | 14.0% | 18.3% | 15.4% | -2.9pp | – | – | CUSHION: implied Q4 worse than seasonal norm |
 
+## Raise / cut history (red = lowered, green = raised)
+
+![raises and cuts](chart_raises_cuts.png)
+
+Green means the change is better for the company (for MLR and SG&A ratio, that is a *lower* ratio).
+
+| Release | Metric | FY | New guide | Change | vs prior midpoint |
+|---|---|---|---|---|---|
+| 2021-05-13 | Adjusted EBITDA | 2021 | $-380M – $-350M | 🔵 first guide | – |
+| 2021-05-13 | Medical loss ratio | 2021 | 84.0% – 86.0% | 🔵 first guide | – |
+| 2021-05-13 | SG&A expense ratio | 2021 | 22.5% – 23.5% | 🔵 first guide | – |
+| 2021-08-12 | Adjusted EBITDA | 2021 | $-380M – $-350M | ⚪ held | +0.0% |
+| 2021-08-12 | Medical loss ratio | 2021 | 85.0% – 87.0% | 🔴 lowered | -1.0pp |
+| 2021-08-12 | SG&A expense ratio | 2021 | 21.0% – 22.0% | 🟢 raised | +1.5pp |
+| 2021-11-10 | Adjusted EBITDA | 2021 | $-480M – $-450M | 🔴 lowered | -27.4% |
+| 2021-11-10 | Medical loss ratio | 2021 | 89.0% – 91.0% | 🔴 lowered | -4.0pp |
+| 2021-11-10 | SG&A expense ratio | 2021 | 21.0% – 22.0% | ⚪ held | -0.0pp |
+| 2022-01-28 | Adjusted EBITDA | 2022 | $-480M – $-380M | 🔵 first guide | – |
+| 2022-01-28 | Medical loss ratio | 2022 | 84.0% – 86.0% | 🔵 first guide | – |
+| 2022-01-28 | SG&A expense ratio | 2022 | 19.5% – 20.5% | 🔵 first guide | – |
+| 2022-02-10 | Adjusted EBITDA | 2022 | $-480M – $-380M | ⚪ held | +0.0% |
+| 2022-02-10 | Medical loss ratio | 2022 | 84.0% – 86.0% | ⚪ held | -0.0pp |
+| 2022-02-10 | SG&A expense ratio | 2022 | 19.5% – 20.5% | ⚪ held | -0.0pp |
+| 2022-05-10 | Adjusted EBITDA | 2022 | $-480M – $-380M | ⚪ held | +0.0% |
+| 2022-05-10 | Medical loss ratio | 2022 | 84.0% – 86.0% | ⚪ held | -0.0pp |
+| 2022-05-10 | SG&A expense ratio | 2022 | 19.5% – 20.5% | ⚪ held | -0.0pp |
+| 2022-08-11 | Adjusted EBITDA | 2022 | $-480M – $-380M | ⚪ held | +0.0% |
+| 2022-08-11 | Medical loss ratio | 2022 | 84.0% – 86.0% | ⚪ held | -0.0pp |
+| 2022-08-11 | SG&A expense ratio | 2022 | 19.5% – 20.5% | ⚪ held | -0.0pp |
+| 2022-11-08 | Adjusted EBITDA | 2022 | $-500M – $-480M | 🔴 lowered | -14.0% |
+| 2022-11-08 | Medical loss ratio | 2022 | 85.0% | ⚪ narrowed | -0.0pp |
+| 2022-11-08 | SG&A expense ratio | 2022 | 20.0% – 20.5% | 🔴 lowered | -0.2pp |
+| 2023-02-09 | Adjusted EBITDA | 2023 | $-175M – $-75M | 🔵 first guide | – |
+| 2023-02-09 | Medical loss ratio | 2023 | 82.0% – 84.0% | 🔵 first guide | – |
+| 2023-02-09 | SG&A expense ratio | 2023 | 17.0% – 18.0% | 🔵 first guide | – |
+| 2023-05-09 | Adjusted EBITDA | 2023 | $-175M – $-75M | ⚪ held | +0.0% |
+| 2023-05-09 | Medical loss ratio | 2023 | 82.0% – 84.0% | ⚪ held | -0.0pp |
+| 2023-05-09 | SG&A expense ratio | 2023 | 17.0% – 18.0% | ⚪ held | -0.0pp |
+| 2023-08-08 | Adjusted EBITDA | 2023 | $-125M – $-75M | 🟢 raised | +20.0% |
+| 2023-08-08 | Medical loss ratio | 2023 | 82.0% – 83.0% | 🟢 raised | +0.5pp |
+| 2023-08-08 | SG&A expense ratio | 2023 | 17.0% – 18.0% | ⚪ held | -0.0pp |
+| 2023-11-07 | Adjusted EBITDA | 2023 | $-60M – $-50M | 🟢 raised | +45.0% |
+| 2023-11-07 | Medical loss ratio | 2023 | 82.0% – 83.0% | ⚪ held | -0.0pp |
+| 2023-11-07 | SG&A expense ratio | 2023 | 17.5% | ⚪ narrowed | -0.0pp |
+| 2024-02-07 | Adjusted EBITDA | 2024 | $125M – $175M | 🔵 first guide | – |
+| 2024-02-07 | Medical loss ratio | 2024 | 80.2% – 81.2% | 🔵 first guide | – |
+| 2024-02-07 | Total revenue | 2024 | $8.30B – $8.40B | 🔵 first guide | – |
+| 2024-02-07 | SG&A expense ratio | 2024 | 20.5% – 21.0% | 🔵 first guide | – |
+| 2024-05-07 | Adjusted EBITDA | 2024 | $125M – $175M | ⚪ held | +0.0% |
+| 2024-05-07 | Medical loss ratio | 2024 | 80.2% – 81.2% | ⚪ held | -0.0pp |
+| 2024-05-07 | Total revenue | 2024 | $8.30B – $8.40B | ⚪ held | +0.0% |
+| 2024-05-07 | SG&A expense ratio | 2024 | 20.5% – 21.0% | ⚪ held | -0.0pp |
+| 2024-08-07 | Adjusted EBITDA | 2024 | $160M – $210M | 🟢 raised | +23.3% |
+| 2024-08-07 | Medical loss ratio | 2024 | 80.5% – 81.5% | 🔴 lowered | -0.3pp |
+| 2024-08-07 | Total revenue | 2024 | $9.00B – $9.10B | 🟢 raised | +8.4% |
+| 2024-08-07 | SG&A expense ratio | 2024 | 19.8% – 20.2% | 🟢 raised | +0.8pp |
+| 2024-11-07 | Adjusted EBITDA | 2024 | $185M – $210M | 🟢 raised | +6.8% |
+| 2024-11-07 | Medical loss ratio | 2024 | 81.0% – 81.5% | 🔴 lowered | -0.2pp |
+| 2024-11-07 | Total revenue | 2024 | $9.20B – $9.30B | 🟢 raised | +2.2% |
+| 2024-11-07 | SG&A expense ratio | 2024 | 19.4% – 19.6% | 🟢 raised | +0.5pp |
+| 2025-02-04 | Medical loss ratio | 2025 | 80.7% – 81.7% | 🔵 first guide | – |
+| 2025-02-04 | Operating income (GAAP) | 2025 | $225M – $275M | 🔵 first guide | – |
+| 2025-02-04 | Total revenue | 2025 | $11.20B – $11.30B | 🔵 first guide | – |
+| 2025-02-04 | SG&A expense ratio | 2025 | 17.6% – 18.1% | 🔵 first guide | – |
+| 2025-05-07 | Medical loss ratio | 2025 | 80.7% – 81.7% | ⚪ held | -0.0pp |
+| 2025-05-07 | Operating income (GAAP) | 2025 | $225M – $275M | ⚪ held | +0.0% |
+| 2025-05-07 | Total revenue | 2025 | $11.20B – $11.30B | ⚪ held | +0.0% |
+| 2025-05-07 | SG&A expense ratio | 2025 | 17.6% – 18.1% | ⚪ held | -0.0pp |
+| 2025-07-22 | Medical loss ratio | 2025 | 86.0% – 87.0% | 🔴 lowered | -5.3pp |
+| 2025-07-22 | Operating income (GAAP) | 2025 | $-300M – $-200M | 🔴 lowered | -200.0% |
+| 2025-07-22 | Total revenue | 2025 | $12.00B – $12.20B | 🟢 raised | +7.6% |
+| 2025-07-22 | SG&A expense ratio | 2025 | 17.1% – 17.6% | 🟢 raised | +0.5pp |
+| 2025-08-06 | Medical loss ratio | 2025 | 86.0% – 87.0% | ⚪ held | -0.0pp |
+| 2025-08-06 | Operating income (GAAP) | 2025 | $-300M – $-200M | ⚪ held | +0.0% |
+| 2025-08-06 | Total revenue | 2025 | $12.00B – $12.20B | ⚪ held | +0.0% |
+| 2025-08-06 | SG&A expense ratio | 2025 | 17.1% – 17.6% | ⚪ held | -0.0pp |
+| 2025-11-06 | Medical loss ratio | 2025 | 86.0% – 87.0% | ⚪ held | -0.0pp |
+| 2025-11-06 | Operating income (GAAP) | 2025 | $-300M – $-200M | ⚪ held | +0.0% |
+| 2025-11-06 | Total revenue | 2025 | $12.00B – $12.20B | ⚪ held | +0.0% |
+| 2025-11-06 | SG&A expense ratio | 2025 | 17.1% – 17.6% | ⚪ held | -0.0pp |
+| 2026-02-10 | Medical loss ratio | 2026 | 82.4% – 83.4% | 🔵 first guide | – |
+| 2026-02-10 | Operating income (GAAP) | 2026 | $250M – $450M | 🔵 first guide | – |
+| 2026-02-10 | Total revenue | 2026 | $18.70B – $19.00B | 🔵 first guide | – |
+| 2026-02-10 | SG&A expense ratio | 2026 | 15.8% – 16.3% | 🔵 first guide | – |
+| 2026-05-06 | Medical loss ratio | 2026 | 82.4% – 83.4% | ⚪ held | -0.0pp |
+| 2026-05-06 | Operating income (GAAP) | 2026 | $250M – $450M | ⚪ held | +0.0% |
+| 2026-05-06 | Total revenue | 2026 | $18.70B – $19.00B | ⚪ held | +0.0% |
+| 2026-05-06 | SG&A expense ratio | 2026 | 15.8% – 16.3% | ⚪ held | -0.0pp |
+| 2026-08-06 | Medical loss ratio | 2026 | 81.5% – 82.5% | 🟢 raised | +0.9pp |
+| 2026-08-06 | Operating income (GAAP) | 2026 | $500M – $700M | 🟢 raised | +71.4% |
+| 2026-08-06 | Total revenue | 2026 | $18.70B – $19.00B | ⚪ held | +0.0% |
+| 2026-08-06 | SG&A expense ratio | 2026 | 15.6% – 16.1% | 🟢 raised | +0.2pp |
+| 2026-09-16 | Medical loss ratio | 2026 | 81.0% – 82.0% | 🟢 raised | +0.5pp |
+| 2026-09-16 | Operating income (GAAP) | 2026 | $600M – $800M | 🟢 raised | +16.7% |
+| 2026-09-16 | Total revenue | 2026 | $18.70B – $19.00B | ⚪ held | +0.0% |
+| 2026-09-16 | SG&A expense ratio | 2026 | 15.6% – 16.1% | ⚪ held | -0.0pp |
+| 2026-11-05 | Medical loss ratio | 2026 | 80.5% – 81.5% | 🟢 raised | +0.5pp |
+| 2026-11-05 | Operating income (GAAP) | 2026 | $850M – $950M | 🟢 raised | +28.6% |
+| 2026-11-05 | Total revenue | 2026 | $19.00B – $19.30B | 🟢 raised | +1.6% |
+| 2026-11-05 | SG&A expense ratio | 2026 | 15.1% – 15.6% | 🟢 raised | +0.5pp |
+
 ## Raise cadence
 
 Longest run of consecutive releases with a raise and no cuts: **3**.

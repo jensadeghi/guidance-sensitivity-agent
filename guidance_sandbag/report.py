@@ -94,6 +94,79 @@ def charts(rev: pd.DataFrame, my: pd.DataFrame, outdir: Path):
     return paths
 
 
+COLORS = {"raise": "#2e9d4f", "cut": "#d64545", "initial": "#cfe0f3", "maintain": "#e6e6e6", "narrow": "#e6e6e6"}
+
+
+def short(metric, lo, hi):
+    k = METRICS[metric]["kind"]
+
+    def f(v):
+        if pd.isna(v):
+            return ""
+        if k == "pct":
+            return f"{v:.1f}"
+        if k == "eps":
+            return f"{v:.2f}"
+        return f"{v/1000:.1f}B" if abs(v) >= 1000 else f"{v:.0f}"
+    if pd.isna(hi):
+        return "≥" + f(lo)
+    if pd.isna(lo):
+        return "≤" + f(hi)
+    return f(lo) if lo == hi else f"{f(lo)}–{f(hi)}"
+
+
+def revision_grid(rev: pd.DataFrame, my: pd.DataFrame, outdir: Path, ticker: str):
+    """Red/green grid: one row per metric-year, one column per release that touched guidance."""
+    rev = rev.sort_values("filed")
+    dates = sorted(rev.filed.unique())
+    keys = [(m, fy) for m in rev.metric.unique() for fy in sorted(rev[rev.metric == m].fiscal_year.unique())]
+    ncol = len(dates) + 1
+    fig, ax = plt.subplots(figsize=(max(12, 0.62 * ncol + 3), 0.42 * len(keys) + 1.8))
+    ax.set_xlim(0, ncol)
+    ax.set_ylim(len(keys), 0)
+    for i, (m, fy) in enumerate(keys):
+        g = rev[(rev.metric == m) & (rev.fiscal_year == fy)].set_index("filed")
+        for j, d in enumerate(dates):
+            if d not in g.index:
+                continue
+            r = g.loc[d]
+            if isinstance(r, pd.DataFrame):
+                r = r.iloc[-1]
+            c = COLORS.get(r.event, "#e6e6e6")
+            ax.add_patch(plt.Rectangle((j, i), 1, 1, color=c, ec="white", lw=1.5))
+            txt_c = "white" if r.event in ("raise", "cut") else "#333333"
+            ax.text(j + .5, i + .5, short(m, r.low, r.high), ha="center", va="center", fontsize=5.6, color=txt_c)
+        a = my[(my.metric == m) & (my.fiscal_year == fy)]
+        if len(a) and pd.notna(a.actual.iloc[0]):
+            beat = a.actual_vs_final_mid_fav.iloc[0] > 0
+            c = "#2e9d4f" if beat else "#d64545"
+            ax.add_patch(plt.Rectangle((len(dates), i), 1, 1, fc="white", ec=c, lw=2.2))
+            ax.text(len(dates) + .5, i + .5, short(m, a.actual.iloc[0], a.actual.iloc[0]), ha="center", va="center",
+                    fontsize=6, color=c, fontweight="bold")
+    ax.set_yticks([i + .5 for i in range(len(keys))])
+    ax.set_yticklabels([f"{METRICS[m]['name']} FY{fy}" + (" (lower=better)" if METRICS[m]["better"] < 0 else "")
+                        for m, fy in keys], fontsize=7)
+    ax.set_xticks([j + .5 for j in range(ncol)])
+    ax.set_xticklabels([d[2:7].replace("-", "/") + "\n" + d[8:] for d in dates] + ["Actual"], fontsize=6)
+    ax.xaxis.tick_top()
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    ax.tick_params(length=0)
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color=COLORS["raise"], label="Raised (better for the company)"),
+                       Patch(color=COLORS["cut"], label="Lowered (worse for the company)"),
+                       Patch(color=COLORS["maintain"], label="Held / reaffirmed / narrowed"),
+                       Patch(color=COLORS["initial"], label="First guide"),
+                       Patch(fc="white", ec="#2e9d4f", label="Actual: green = beat final guide midpoint, red = missed")],
+              loc="upper center", bbox_to_anchor=(.5, -0.02), ncol=3, fontsize=7, frameon=False)
+    ax.set_title(f"{ticker}: full-year guidance by release ($M unless B; ratios in %)", fontsize=10, pad=28)
+    fig.tight_layout()
+    p = outdir / "chart_raises_cuts.png"
+    fig.savefig(p, dpi=150, bbox_inches="tight")
+    plt.close(fig)
+    return p
+
+
 def write(ticker, name, outdir: Path, guides, rev, act, my, streaks, mgmt_tl, eras, releases, warnings):
     outdir.mkdir(parents=True, exist_ok=True)
     guides.to_csv(outdir / "guidance_raw.csv", index=False)
@@ -104,6 +177,7 @@ def write(ticker, name, outdir: Path, guides, rev, act, my, streaks, mgmt_tl, er
     mgmt_tl.to_csv(outdir / "management_timeline.csv", index=False)
     releases.to_csv(outdir / "earnings_releases.csv", index=False)
     chart_paths = charts(rev, my, outdir)
+    grid = revision_grid(rev, my, outdir, ticker)
 
     L = [f"# {ticker} guidance sandbagging report", "", f"*{name}* · {len(releases)} earnings releases parsed · "
          f"fiscal years {int(my.fiscal_year.min()) if len(my) else '–'}–{int(my.fiscal_year.max()) if len(my) else '–'}", ""]
@@ -145,6 +219,15 @@ def write(ticker, name, outdir: Path, guides, rev, act, my, streaks, mgmt_tl, er
                          f"{fmt(r.metric, r.seasonal_q4)} | {gap(r.metric, r.implied_q4_vs_seasonal_fav)} | {fmt(r.metric, r.q4_actual)} | "
                          f"{gap(r.metric, r.q4_actual_vs_implied_fav)} | {r.q4_flag or '–'} |")
             L.append("")
+    L += ["## Raise / cut history (red = lowered, green = raised)", "",
+          f"![raises and cuts]({grid.name})", "",
+          "Green means the change is better for the company (for MLR and SG&A ratio, that is a *lower* ratio).", "",
+          "| Release | Metric | FY | New guide | Change | vs prior midpoint |", "|---|---|---|---|---|---|"]
+    icon = {"raise": "🟢 raised", "cut": "🔴 lowered", "maintain": "⚪ held", "narrow": "⚪ narrowed", "initial": "🔵 first guide"}
+    for r in rev.sort_values(["filed", "metric"]).itertuples():
+        L.append(f"| {r.filed} | {METRICS[r.metric]['name']} | {r.fiscal_year} | {fmt_rng(r.metric, r.low, r.high)} | "
+                 f"{icon.get(r.event, r.event)} | {fav(r.metric, r.mid_change_fav) if r.event != 'initial' else '–'} |")
+    L.append("")
     if len(streaks):
         best = int(streaks.raise_streak.max())
         L += ["## Raise cadence", "", f"Longest run of consecutive releases with a raise and no cuts: **{best}**.", "",

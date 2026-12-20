@@ -14,7 +14,8 @@ python -m guidance_sandbag CNC --years 5 --metrics revenue adj_eps eps
 Output goes to `output/<TICKER>/`: `report.md` (the readout), charts, and CSVs for every step so you can audit them.
 
 The first run is **Oscar Health (OSCR)**. See [`output/OSCR/WRITEUP.md`](output/OSCR/WRITEUP.md) for the
-conclusions and [`output/OSCR/report.md`](output/OSCR/report.md) for the full tables.
+conclusions, [`output/OSCR/report.md`](output/OSCR/report.md) for the full tables, and
+[`chart_raises_cuts.png`](output/OSCR/chart_raises_cuts.png) for the red/green raise-and-cut grid.
 
 ## What it measures
 
